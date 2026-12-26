@@ -1,0 +1,19 @@
+ue5ea-models-all7-textured-v6-20261222
+generated 2026-12-22
+
+changes vs v5:
+ Haruna: legs/shoes green socks (flat), body/feet skin
+ MOMO: legs & hands skin, hair strands unified pink
+ YUI: calf white socks extended, mouth dark red, body skin
+ MIKAN: back/fringe hair gold, face/eyes textures
+ YAMI: battle suit unified dark charcoal, under layer light grey, skin fixed
+ TIA: official TEXCOORD_0, raw 2048 kao, sheer stocking body texture
+
+HARUNA.glb                  9705452
+LAPIN.glb                   9220532
+MIKAN.glb                  22327788
+MOMO.glb                   10571740
+TIA.glb                    11990676
+YAMI.glb                    6120816
+YUI.glb                     8581936
+viewer.html                    6188
