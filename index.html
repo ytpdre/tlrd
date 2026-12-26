@@ -135,8 +135,7 @@ function srcListOf(m) {
   const agPage = CFG.atomgit_base + (CFG.page_tag || "tlrd") + "/" + m.file;
   const agRel = CFG.atomgit_base + CFG.release_tag + "/" + m.file;
   const cdn = Object.assign({
-    jsdelivr: "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
-    raw: "https://raw.githubusercontent.com/ytpdre/tlrd/main/glb/"
+    jsdelivr: "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/"
   }, CFG.cdn || {});
   const size = m.size || 0;
   const ag = [
@@ -145,7 +144,6 @@ function srcListOf(m) {
   ];
   const repo = [];
   if (cdn.jsdelivr && (!size || size <= 20 * 1048576)) repo.push({ id: "jsdelivr", label: "jsDelivr", url: cdn.jsdelivr + m.file, kind: "fetch" });
-  if (cdn.raw) repo.push({ id: "raw", label: "GitHub raw", url: cdn.raw + m.file, kind: "fetch" });
   const mir = (CFG.mirrors || []).map(u => ({ id: "mirror:" + host(u), label: "镜像 " + host(u), url: u + gh, kind: "fetch" }));
   const list = [];
   if (bridge) list.push(...ag, ...repo, ...mir); else list.push(...repo, ...mir, ...ag);
@@ -154,7 +152,7 @@ function srcListOf(m) {
   const last = localStorage.getItem("tlrd.src");
   if (last) {
     const i = list.findIndex(x => x.id === last);
-    if (i > 0 && /^(jsdelivr|raw|atomgit)/.test(last)) list.unshift(list.splice(i, 1)[0]);
+    if (i > 0 && /^(jsdelivr|atomgit)/.test(last)) list.unshift(list.splice(i, 1)[0]);
   }
   return list;
 }
