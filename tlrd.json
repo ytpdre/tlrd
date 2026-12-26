@@ -52,7 +52,15 @@
    "size": 22327788,
    "sha256": "3880279f66aa87ec3f30f3b51ec9e3da0a8275491531f1f751e6a33cf44835dd",
    "preview": "previews/MIKAN_front.png",
-   "previewBack": "previews/MIKAN_back.png"
+   "previewBack": "previews/MIKAN_back.png",
+   "parts": [
+    "MIKAN.part1",
+    "MIKAN.part2"
+   ],
+   "partSizes": [
+    12582912,
+    9744876
+   ]
   },
   {
    "name": "YAMI",
