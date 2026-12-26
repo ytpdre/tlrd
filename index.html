@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>TLRD · UE5EA 七模型浏览器</title>
+<style>
+:root{
+  --bg:#12141a;--panel:#1a1d24;--panel2:#22262f;--line:#2e3440;--fg:#e7eaf0;--dim:#8d95a5;--acc:#4a8cff;--ok:#37c98a;--err:#ef5f5f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+#app{display:flex;height:100%}
+#stage{flex:1;position:relative;min-width:0}
+#cv{display:block;width:100%;height:100%;touch-action:none}
+header#top{position:absolute;left:0;right:0;top:0;height:52px;display:flex;align-items:center;gap:10px;
+  padding:0 12px;background:linear-gradient(180deg,rgba(18,20,26,.92),rgba(18,20,26,0));z-index:6;pointer-events:none}
+header#top > *{pointer-events:auto}
+#menu{display:none;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:7px;
+  width:34px;height:34px;font-size:16px;line-height:1;cursor:pointer}
+.ttl{font-size:14px;font-weight:600;letter-spacing:.3px}
+.ttl small{display:block;font-size:10px;color:var(--dim);font-weight:400;letter-spacing:0}
+#srcBadge{margin-left:auto;font-size:11px;padding:5px 9px;border-radius:20px;background:rgba(34,38,47,.9);
+  border:1px solid var(--line);color:var(--dim);max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#srcBadge.ok{color:var(--ok);border-color:rgba(55,201,138,.4)}
+#srcBadge.err{color:var(--err);border-color:rgba(239,95,95,.4)}
+#hud{position:absolute;left:12px;bottom:12px;font-size:11px;color:var(--dim);background:rgba(18,20,26,.72);
+  padding:7px 10px;border-radius:8px;line-height:1.7;backdrop-filter:blur(6px);max-width:64vw}
+#loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,78vw);
+  background:rgba(26,29,36,.94);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  display:none;z-index:8;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#loading.on{display:block}
+#loading .who{font-size:13px;font-weight:600;margin-bottom:9px}
+#loading .bar{height:6px;border-radius:4px;background:#2b303a;overflow:hidden}
+#loading .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4a8cff,#37c98a);transition:width .18s}
+#lmsg{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.6;word-break:break-all}
+#side{width:252px;flex:0 0 252px;background:var(--panel);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;overflow:hidden;z-index:7}
+#side .hd{padding:12px 12px 8px;font-size:11px;color:var(--dim);letter-spacing:.5px;text-transform:uppercase}
+#models{overflow-y:auto;max-height:47vh;padding:0 8px}
+.mi{display:flex;gap:9px;align-items:center;padding:7px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+.mi:hover{background:var(--panel2)}
+.mi.on{background:rgba(74,140,255,.14);border-color:rgba(74,140,255,.45)}
+.mi img{width:34px;height:34px;object-fit:contain;border-radius:6px;background:#0e1015;flex:0 0 34px}
+.mi .nm{font-size:12px;font-weight:600}
+.mi .ds{font-size:10px;color:var(--dim);margin-top:2px;line-height:1.35}
+#slots{flex:1;overflow-y:auto;padding:0 8px 8px}
+.slot{display:flex;align-items:center;gap:6px;font-size:11px;padding:3px 5px;border-radius:5px;color:#b9c0cd}
+.slot:hover{background:var(--panel2)}
+.slot input{accent-color:var(--acc);margin:0}
+.slot .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .t{font-size:9px;color:#5f6a7d}
+.bar{display:flex;gap:6px;padding:8px}
+.bar button{flex:1;padding:7px;background:var(--panel2);color:#dfe3ea;border:1px solid var(--line);
+  border-radius:7px;font-size:11px;cursor:pointer}
+.bar button:hover{background:#2b313c}
+.foot{padding:8px 12px 12px;font-size:10px;color:var(--dim);line-height:1.7;border-top:1px solid var(--line)}
+.foot a{color:#7fb6ff;text-decoration:none}
+.foot .k{color:#9aa4b6}
+@media (max-width:760px){
+  #menu{display:block}
+  #side{position:fixed;right:0;top:0;bottom:0;width:min(84vw,300px);transform:translateX(101%);
+    transition:transform .22s ease;box-shadow:-10px 0 30px rgba(0,0,0,.45)}
+  #side.open{transform:none}
+  #models{max-height:38vh}
+  #hud{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <header id="top">
+      <button id="menu" aria-label="模型列表">☰</button>
+      <div class="ttl">TLRD · UE5EA 七模型<small>6 人物 + 1 车辆 · 带贴图 GLB</small></div>
+      <div id="srcBadge">待加载</div>
+    </header>
+    <div id="hud">拖动旋转 · 滚轮/双指缩放 · 右键平移</div>
+    <div id="loading">
+      <div class="who" id="lwho">加载中</div>
+      <div class="bar"><i id="prog"></i></div>
+      <div id="lmsg">—</div>
+    </div>
+  </div>
+  <aside id="side">
+    <div class="hd">模型</div>
+    <div id="models"></div>
+    <div class="hd">材质槽</div>
+    <div class="bar">
+      <button id="all">全显</button>
+      <button id="none">全隐</button>
+      <button id="spin">旋转</button>
+    </div>
+    <div id="slots"></div>
+    <div class="foot">
+      <div class="k">资源源：镜像 / AtomGit / GitHub 自动回退</div>
+      <div><a id="userscript" href="tlrd.user.js" target="_blank" rel="noopener">安装油猴脚本（跨域直连 AtomGit）</a></div>
+      <div id="bridgeState">桥：未检测</div>
+    </div>
+  </aside>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"./lib/three.module.js"}}
+</script>
+<script type="module">
+const $ = s => document.querySelector(s);
+const bridge = window.__tlrdBridge || null;
+
+const FALLBACK = {
+  v: 1, release_tag: "ue5ea-models-all7-textured-v6-20261222", page_tag: "tlrd",
+  gh_base: "https://github.com/ytpdre/usmap-dump/releases/download/",
+  atomgit_base: "https://atomgit.com/aztcd/motion/releases/download/",
+  mirrors: ["https://github.fxxk.dedyn.io/", "https://gh.jsdelivr.fyi/", "https://gh-proxy.com/"],
+  models: [
+    {name:"HARUNA",kind:"人物",file:"HARUNA.glb",note:"",preview:"previews/HARUNA_front.png"},
+    {name:"MOMO",kind:"人物",file:"MOMO.glb",note:"",preview:"previews/MOMO_front.png"},
+    {name:"YUI",kind:"人物",file:"YUI.glb",note:"",preview:"previews/YUI_front.png"},
+    {name:"MIKAN",kind:"人物",file:"MIKAN.glb",note:"",preview:"previews/MIKAN_front.png"},
+    {name:"YAMI",kind:"人物",file:"YAMI.glb",note:"",preview:"previews/YAMI_front.png"},
+    {name:"TIA",kind:"人物",file:"TIA.glb",note:"",preview:"previews/TIA_front.png"},
+    {name:"LAPIN",kind:"车辆",file:"LAPIN.glb",note:"",preview:"previews/LAPIN_front.png"}
+  ]
+};
+let CFG = FALLBACK;
+
+const mb = n => (n / 1048576).toFixed(1) + " MB";
+const host = u => { try { return new URL(u).host } catch (e) { return u } };
+
+function srcListOf(m) {
+  const gh = CFG.gh_base + CFG.release_tag + "/" + m.file;
+  const agPage = CFG.atomgit_base + (CFG.page_tag || "tlrd") + "/" + m.file;
+  const agRel = CFG.atomgit_base + CFG.release_tag + "/" + m.file;
+  const cdn = Object.assign({
+    jsdelivr: "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
+    raw: "https://raw.githubusercontent.com/ytpdre/tlrd/main/glb/"
+  }, CFG.cdn || {});
+  const size = m.size || 0;
+  const ag = [
+    { id: "atomgit", label: "AtomGit tlrd", url: agPage, kind: bridge ? "bridge" : "fetch" },
+    { id: "atomgit-v6", label: "AtomGit v6", url: agRel, kind: bridge ? "bridge" : "fetch" }
+  ];
+  const repo = [];
+  if (cdn.jsdelivr && (!size || size <= 20 * 1048576)) repo.push({ id: "jsdelivr", label: "jsDelivr", url: cdn.jsdelivr + m.file, kind: "fetch" });
+  if (cdn.raw) repo.push({ id: "raw", label: "GitHub raw", url: cdn.raw + m.file, kind: "fetch" });
+  const mir = (CFG.mirrors || []).map(u => ({ id: "mirror:" + host(u), label: "镜像 " + host(u), url: u + gh, kind: "fetch" }));
+  const list = [];
+  if (bridge) list.push(...ag, ...repo, ...mir); else list.push(...repo, ...mir, ...ag);
+  list.push({ id: "github", label: "GitHub 直连", url: gh, kind: "fetch" });
+  list.push({ id: "local", label: "本站同源", url: "./assets/" + m.file, kind: "fetch" });
+  const last = localStorage.getItem("tlrd.src");
+  if (last) {
+    const i = list.findIndex(x => x.id === last);
+    if (i > 0 && /^(jsdelivr|raw|atomgit)/.test(last)) list.unshift(list.splice(i, 1)[0]);
+  }
+  return list;
+}
+
+async function readStream(url, size, onp) {
+  const ctl = new AbortController();
+  let last = performance.now(), phase = "connect";
+  const stall = setInterval(() => { if (performance.now() - last > 10000) ctl.abort(); }, 500);
+  const hard = setTimeout(() => ctl.abort(), 240000);
+  try {
+    const res = await fetch(url, { mode: "cors", cache: "no-store", signal: ctl.signal });
+    last = performance.now(); phase = "read";
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const total = Number(res.headers.get("content-length")) || size || 0;
+    if (!res.body) {
+      const ab = await res.arrayBuffer();
+      onp && onp(ab.byteLength, total || ab.byteLength);
+      return ab;
+    }
+    const reader = res.body.getReader();
+    const parts = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      last = performance.now();
+      if (done) break;
+      parts.push(value);
+      got += value.byteLength;
+      onp && onp(got, total);
+    }
+    return new Blob(parts).arrayBuffer();
+  } catch (e) {
+    if (e && e.name === "AbortError") throw new Error(phase === "connect" ? "连接超时" : "停滞 10s 换源");
+    throw e;
+  } finally { clearInterval(stall); clearTimeout(hard); }
+}
+
+async function readBridge(url, size, onp) {
+  const CH = 8 * 1024 * 1024;
+  const parts = [];
+  let got = 0;
+  for (let off = 0; off < size; off += CH) {
+    const end = Math.min(size - 1, off + CH - 1);
+    const buf = await bridge.fetchRange(url, off, end, 120000);
+    parts.push(new Uint8Array(buf));
+    got += buf.byteLength;
+    onp && onp(got, size);
+  }
+  return new Blob(parts).arrayBuffer();
+}
+
+async function sha256Hex(ab) {
+  if (!crypto || !crypto.subtle) return "";
+  const d = await crypto.subtle.digest("SHA-256", ab);
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+let THREE, GLTFLoader, OrbitControls;
+let renderer, scene, camera, controls, loader, grid = null;
+let root = null, meshes = [], spinning = false;
+const cv = $("#cv");
+
+async function bootLibs() {
+  THREE = await import("three");
+  ({ GLTFLoader } = await import("./lib/GLTFLoader.js"));
+  ({ OrbitControls } = await import("./lib/controls/OrbitControls.js"));
+}
+
+function initScene() {
+  renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x12141a);
+  camera = new THREE.PerspectiveCamera(38, 1, 0.01, 300);
+  camera.position.set(1.6, 1.1, 2.4);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 0.2;
+  controls.maxDistance = 40;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2f38, 2.2));
+  const d1 = new THREE.DirectionalLight(0xffffff, 2.1); d1.position.set(2, 4, 3); scene.add(d1);
+  const d2 = new THREE.DirectionalLight(0xaabbff, 0.9); d2.position.set(-3, 2, -2); scene.add(d2);
+
+  loader = new GLTFLoader();
+  resize();
+  addEventListener("resize", resize);
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (root && spinning) root.rotation.y += 0.006;
+    controls.update();
+    renderer.render(scene, camera);
+  })();
+}
+
+function resize() {
+  const w = cv.clientWidth || 1, h = cv.clientHeight || 1;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+
+function fit(obj) {
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  const c = box.getCenter(new THREE.Vector3());
+  const r = Math.max(size.x, size.y, size.z) || 1;
+  if (grid) scene.remove(grid);
+  grid = new THREE.GridHelper(Math.max(1, r * 2.2), 16, 0x333a46, 0x23272f);
+  grid.position.set(c.x, box.min.y, c.z);
+  scene.add(grid);
+  controls.target.copy(c);
+  camera.position.set(c.x + r * 1.45, c.y + r * 0.5, c.z + r * 1.75);
+  camera.near = Math.max(0.005, r / 600); camera.far = r * 60;
+  camera.updateProjectionMatrix();
+  controls.update();
+  return { size, r };
+}
+
+function renderModelList() {
+  const box = $("#models");
+  box.innerHTML = "";
+  CFG.models.forEach(m => {
+    const el = document.createElement("div");
+    el.className = "mi";
+    el.dataset.name = m.name;
+    el.innerHTML = '<img src="' + (m.preview || "") + '" alt="" loading="lazy">' +
+      '<div><div class="nm">' + m.name + ' <span style="color:#6b7488;font-size:10px">' + (m.kind || "") + '</span></div>' +
+      '<div class="ds">' + (m.note || m.file) + '</div></div>';
+    el.onclick = () => loadModel(m);
+    box.appendChild(el);
+  });
+}
+
+function markActive(name) {
+  [...document.querySelectorAll(".mi")].forEach(e => e.classList.toggle("on", e.dataset.name === name));
+}
+
+function badge(text, cls) {
+  const b = $("#srcBadge");
+  b.textContent = text;
+  b.className = cls || "";
+  b.title = text;
+}
+
+function setLoad(on, who, msg) {
+  $("#loading").classList.toggle("on", !!on);
+  if (who) $("#lwho").textContent = who;
+  if (msg) $("#lmsg").textContent = msg;
+  if (!on) $("#prog").style.width = "0";
+}
+let curModel = null;
+
+async function loadModel(m) {
+  curModel = m;
+  markActive(m.name);
+  $("#slots").innerHTML = "";
+  setLoad(true, m.name + " · " + mb(m.size || 0), "选择最优源…");
+  badge("加载中 " + m.name, "");
+  const t0 = performance.now();
+  const list = srcListOf(m);
+  const errs = [];
+  let ok = false;
+
+  for (const s of list) {
+    try {
+      if (s.kind === "bridge" && !bridge) throw new Error("无桥");
+      setLoad(true, m.name + " · " + mb(m.size || 0), "源：" + s.label + " 连接中…");
+      const size = m.size || 0;
+      const onp = (got, total) => {
+        const pct = total ? Math.round(got * 100 / total) : 0;
+        $("#prog").style.width = pct + "%";
+        const dt = (performance.now() - t0) / 1000;
+        const sp = dt > 0.4 ? (got / 1048576 / dt).toFixed(2) + " MB/s" : "";
+        $("#lmsg").textContent = "源：" + s.label + " · " + mb(got) + (total ? " / " + mb(total) : "") +
+          " · " + pct + "%" + (sp ? " · " + sp : "");
+        badge(s.label + " " + pct + "%", "");
+      };
+      const ab = s.kind === "bridge"
+        ? await readBridge(s.url, size, onp)
+        : await readStream(s.url, size, onp);
+
+      if (size && ab.byteLength !== size) throw new Error("长度不符 " + ab.byteLength + "/" + size);
+      if (m.sha256) {
+        $("#lmsg").textContent = "校验 SHA256…";
+        const h = await sha256Hex(ab);
+        if (h && h !== m.sha256) throw new Error("SHA256 不符 " + h.slice(0, 12));
+      }
+      localStorage.setItem("tlrd.src", s.id);
+      $("#lmsg").textContent = "解析模型…";
+      badge("解析中…", "");
+      await parse(ab);
+      const sec = (performance.now() - t0) / 1000;
+      badge(m.name + " · " + s.label + " · " + sec.toFixed(1) + "s", "ok");
+      $("#lmsg").textContent = "完成 · " + s.label + " · " + mb(ab.byteLength) + " · " + sec.toFixed(1) + "s";
+      ok = true;
+      setTimeout(() => setLoad(false), 420);
+      break;
+    } catch (e) {
+      errs.push(s.label + "：" + ((e && e.message) || "失败"));
+      console.warn("[tlrd] 源失败", s.id, e && e.message);
+    }
+  }
+
+  if (!ok) {
+    setLoad(true, m.name, "全部源失败 · " + errs.slice(0, 3).join(" ｜ ") +
+      (bridge ? "" : " · 可装油猴脚本 tlrd.user.js 走 AtomGit 直连"));
+    badge("加载失败", "err");
+  }
+}
+
+function parse(ab) {
+  return new Promise((resolve, reject) => {
+    loader.parse(ab, "./", g => {
+      if (root) { scene.remove(root); disposeObj(root); }
+      root = g.scene;
+      meshes = [];
+      root.traverse(o => {
+        if (o.isMesh) {
+          if (o.material) { o.material.side = THREE.DoubleSide; o.material.needsUpdate = true; }
+          meshes.push(o);
+        }
+      });
+      scene.add(root);
+      const { size } = fit(root);
+      buildSlots();
+      $("#hud").textContent = meshes.length + " 部件 · " +
+        size.x.toFixed(2) + "×" + size.y.toFixed(2) + "×" + size.z.toFixed(2) + " m" +
+        " · 拖动旋转 · 滚轮/双指缩放";
+      resolve();
+    }, reject);
+  });
+}
+
+function disposeObj(o) {
+  o.traverse(c => {
+    if (c.isMesh) {
+      if (c.geometry && c.geometry.dispose) c.geometry.dispose();
+      const ms = Array.isArray(c.material) ? c.material : (c.material ? [c.material] : []);
+      ms.forEach(m => { if (m.map) m.map.dispose(); if (m.dispose) m.dispose(); });
+    }
+  });
+}
+
+function buildSlots() {
+  const box = $("#slots");
+  box.innerHTML = "";
+  meshes.forEach((o, i) => {
+    const row = document.createElement("label");
+    row.className = "slot";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = true;
+    cb.onchange = () => { o.visible = cb.checked; };
+    const n = document.createElement("span");
+    n.className = "n";
+    n.textContent = i + " · " + ((o.material && o.material.name) || "material");
+    const t = document.createElement("span");
+    t.className = "t";
+    t.textContent = (o.material && o.material.map) ? "TEX" : "—";
+    row.append(cb, n, t);
+    box.appendChild(row);
+  });
+}
+
+(async function main() {
+  try {
+    const r = await fetch("tlrd.json", { cache: "no-store" });
+    if (r.ok) CFG = await r.json();
+  } catch (e) { /* 使用内置兜底配置 */ }
+
+  $("#bridgeState").textContent = bridge
+    ? "桥：已检测 v" + (bridge.version || "?") + "（AtomGit 直连可用）"
+    : "桥：未安装（走镜像直连）";
+
+  renderModelList();
+  $("#menu").onclick = () => $("#side").classList.toggle("open");
+  $("#models").addEventListener("click", () => {
+    if (innerWidth < 760) $("#side").classList.remove("open");
+  });
+  $("#all").onclick = () => {
+    meshes.forEach((o, i) => {
+      o.visible = true;
+      const c = $("#slots").children[i];
+      if (c) c.querySelector("input").checked = true;
+    });
+  };
+  $("#none").onclick = () => {
+    meshes.forEach((o, i) => {
+      o.visible = false;
+      const c = $("#slots").children[i];
+      if (c) c.querySelector("input").checked = false;
+    });
+  };
+  $("#spin").onclick = () => {
+    spinning = !spinning;
+    $("#spin").style.borderColor = spinning ? "#4a8cff" : "";
+  };
+
+  setLoad(true, "初始化", "加载渲染库…");
+  try {
+    await bootLibs();
+    initScene();
+  } catch (e) {
+    setLoad(true, "初始化失败", String((e && e.message) || e));
+    return;
+  }
+
+  const q = new URLSearchParams(location.search).get("m");
+  const pick = CFG.models.find(m => m.name.toLowerCase() === String(q || "").toLowerCase())
+    || CFG.models.find(m => m.name === "HARUNA") || CFG.models[0];
+  loadModel(pick);
+})();
+</script>
+</body>
+</html>
