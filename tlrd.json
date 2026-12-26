@@ -1,0 +1,100 @@
+{
+ "v": 1,
+ "title": "TLRD · UE5EA 七模型",
+ "subtitle": "6 人物 + 1 车辆 · 带贴图 GLB",
+ "release_tag": "ue5ea-models-all7-textured-v6-20261222",
+ "page_tag": "tlrd",
+ "gh_repo": "ytpdre/tlrd",
+ "atomgit_repo": "aztcd/motion",
+ "gh_base": "https://github.com/ytpdre/tlrd/releases/download/",
+ "atomgit_base": "https://atomgit.com/aztcd/motion/releases/download/",
+ "mirrors": [
+  "https://github.fxxk.dedyn.io/",
+  "https://gh.jsdelivr.fyi/",
+  "https://gh-proxy.com/"
+ ],
+ "models": [
+  {
+   "name": "HARUNA",
+   "kind": "人物",
+   "note": "腿脚绿袜与皮肤修正",
+   "file": "HARUNA.glb",
+   "size": 9705452,
+   "sha256": "aedb4b7eee21bf633a792636154a280eedc56b46184dc0161a62e01d25dbcb10",
+   "preview": "previews/HARUNA_front.png",
+   "previewBack": "previews/HARUNA_back.png"
+  },
+  {
+   "name": "MOMO",
+   "kind": "人物",
+   "note": "腿部与手部皮肤，发丝统一粉色",
+   "file": "MOMO.glb",
+   "size": 10571740,
+   "sha256": "e1189bdf06906d4d8b7cdbd6d05db6df2b48af539ecbbfc198f3557cdb405b32",
+   "preview": "previews/MOMO_front.png",
+   "previewBack": "previews/MOMO_back.png"
+  },
+  {
+   "name": "YUI",
+   "kind": "人物",
+   "note": "小腿白袜延长，唇色修正",
+   "file": "YUI.glb",
+   "size": 8581936,
+   "sha256": "3b665a7611861577b13fa381866a7de833bfa8bfd94d89240a2ba390e4c56e46",
+   "preview": "previews/YUI_front.png",
+   "previewBack": "previews/YUI_back.png"
+  },
+  {
+   "name": "MIKAN",
+   "kind": "人物",
+   "note": "后发与刘海金色，脸部眼部贴图",
+   "file": "MIKAN.glb",
+   "size": 22327788,
+   "sha256": "3880279f66aa87ec3f30f3b51ec9e3da0a8275491531f1f751e6a33cf44835dd",
+   "preview": "previews/MIKAN_front.png",
+   "previewBack": "previews/MIKAN_back.png"
+  },
+  {
+   "name": "YAMI",
+   "kind": "人物",
+   "note": "战斗服统一炭黑，内层浅灰",
+   "file": "YAMI.glb",
+   "size": 6120816,
+   "sha256": "e08edec522491320af347a5ba20cd74ad5f43861fdafb52cd4f77da3a5757c5e",
+   "preview": "previews/YAMI_front.png",
+   "previewBack": "previews/YAMI_back.png"
+  },
+  {
+   "name": "TIA",
+   "kind": "人物",
+   "note": "官方 TEXCOORD_0，2048 kao 原图",
+   "file": "TIA.glb",
+   "size": 11990676,
+   "sha256": "45758f0cf8b6d86cc812541d6eac1f03f48d0620b0c33ccb79b6934ef8e08e34",
+   "preview": "previews/TIA_front.png",
+   "previewBack": "previews/TIA_back.png"
+  },
+  {
+   "name": "LAPIN",
+   "kind": "车辆",
+   "note": "车漆、玻璃、轮毂等 4 组材质",
+   "file": "LAPIN.glb",
+   "size": 9220532,
+   "sha256": "46cb3d384f6adac1c20c347036b1b5f9b2908178464ee2ade26c9baf9e3ea575",
+   "preview": "previews/LAPIN_front.png",
+   "previewBack": "previews/LAPIN_front.png"
+  }
+ ],
+ "source_order": [
+  "atomgit:tlrd",
+  "atomgit:v6",
+  "mirror:fxxk",
+  "mirror:jsdelivr",
+  "mirror:gh-proxy",
+  "github:direct"
+ ],
+ "cdn": {
+  "jsdelivr": "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
+  "raw": "https://raw.githubusercontent.com/ytpdre/tlrd/main/glb/"
+ }
+}
