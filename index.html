@@ -143,7 +143,11 @@ function srcListOf(m) {
     { id: "atomgit-v6", label: "AtomGit v6", url: agRel, kind: bridge ? "bridge" : "fetch" }
   ];
   const repo = [];
-  if (cdn.jsdelivr && (!size || size <= 20 * 1048576)) repo.push({ id: "jsdelivr", label: "jsDelivr", url: cdn.jsdelivr + m.file, kind: "fetch" });
+  if (cdn.jsdelivr && m.parts && m.parts.length) {
+    repo.push({ id: "jsdelivr-split", label: "jsDelivr 分片", url: cdn.jsdelivr, parts: m.parts, partSizes: m.partSizes || [], kind: "split" });
+  } else if (cdn.jsdelivr && (!size || size <= 20 * 1048576)) {
+    repo.push({ id: "jsdelivr", label: "jsDelivr", url: cdn.jsdelivr + m.file, kind: "fetch" });
+  }
   const mir = (CFG.mirrors || []).map(u => ({ id: "mirror:" + host(u), label: "镜像 " + host(u), url: u + gh, kind: "fetch" }));
   const list = [];
   if (bridge) list.push(...ag, ...repo, ...mir); else list.push(...repo, ...mir, ...ag);
@@ -188,6 +192,18 @@ async function readStream(url, size, onp) {
     if (e && e.name === "AbortError") throw new Error(phase === "connect" ? "连接超时" : "停滞 10s 换源");
     throw e;
   } finally { clearInterval(stall); clearTimeout(hard); }
+}
+
+async function readSplit(s, total, onp) {
+  const parts = s.parts || [], psizes = s.partSizes || [];
+  const got = parts.map(() => 0);
+  const sum = () => got.reduce((a, b) => a + b, 0);
+  const bufs = await Promise.all(parts.map((f, i) =>
+    readStream(s.url + f, psizes[i] || 0, g => { got[i] = g; onp && onp(sum(), total || 0); })
+  ));
+  const out = bufs.reduce((a, b) => a + b.byteLength, 0);
+  if (total && out !== total) throw new Error("分片合计不符 " + out + "/" + total);
+  return new Blob(bufs).arrayBuffer();
 }
 
 async function readBridge(url, size, onp) {
@@ -334,8 +350,8 @@ async function loadModel(m) {
           " · " + pct + "%" + (sp ? " · " + sp : "");
         badge(s.label + " " + pct + "%", "");
       };
-      const ab = s.kind === "bridge"
-        ? await readBridge(s.url, size, onp)
+      const ab = s.kind === "bridge" ? await readBridge(s.url, size, onp)
+        : s.kind === "split" ? await readSplit(s, size, onp)
         : await readStream(s.url, size, onp);
 
       if (size && ab.byteLength !== size) throw new Error("长度不符 " + ab.byteLength + "/" + size);
