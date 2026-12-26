@@ -138,9 +138,9 @@ function srcListOf(m) {
   const jd = cdn.jsdelivr;
   const cdnList = Array.isArray(jd) ? jd.filter(Boolean)
     : (typeof jd === "string" && jd ? [jd]
-    : ["https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
-       "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
-       "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@main/glb/"]);
+    : ["https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@d42d3a0d/glb/",
+       "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@d42d3a0d/glb/",
+       "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@d42d3a0d/glb/"]);
   const size = m.size || 0;
   const ag = [
     { id: "atomgit", label: "AtomGit tlrd", url: agPage, kind: bridge ? "bridge" : "fetch" },

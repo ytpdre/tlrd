@@ -102,9 +102,9 @@
  ],
  "cdn": {
   "jsdelivr": [
-   "https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
-   "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
-   "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@main/glb/"
+   "https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@d42d3a0d/glb/",
+   "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@d42d3a0d/glb/",
+   "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@d42d3a0d/glb/"
   ]
  }
 }
