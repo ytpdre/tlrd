@@ -111,7 +111,7 @@ const $ = s => document.querySelector(s);
 const bridge = window.__tlrdBridge || null;
 
 const FALLBACK = {
-  v: 1, release_tag: "ue5ea-models-all7-textured-v6-20261222", page_tag: "tlrd",
+  v: 1, release_tag: "ue5ea-models-all7-textured-v7-20261227", page_tag: "tlrd",
   gh_base: "https://github.com/ytpdre/usmap-dump/releases/download/",
   atomgit_base: "https://atomgit.com/aztcd/motion/releases/download/",
   mirrors: ["https://github.fxxk.dedyn.io/", "https://gh.jsdelivr.fyi/", "https://gh-proxy.com/"],
@@ -134,20 +134,27 @@ function srcListOf(m) {
   const gh = CFG.gh_base + CFG.release_tag + "/" + m.file;
   const agPage = CFG.atomgit_base + (CFG.page_tag || "tlrd") + "/" + m.file;
   const agRel = CFG.atomgit_base + CFG.release_tag + "/" + m.file;
-  const cdn = Object.assign({
-    jsdelivr: "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/"
-  }, CFG.cdn || {});
+  const cdn = Object.assign({}, CFG.cdn || {});
+  const jd = cdn.jsdelivr;
+  const cdnList = Array.isArray(jd) ? jd.filter(Boolean)
+    : (typeof jd === "string" && jd ? [jd]
+    : ["https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
+       "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
+       "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@main/glb/"]);
   const size = m.size || 0;
   const ag = [
     { id: "atomgit", label: "AtomGit tlrd", url: agPage, kind: bridge ? "bridge" : "fetch" },
     { id: "atomgit-v6", label: "AtomGit v6", url: agRel, kind: bridge ? "bridge" : "fetch" }
   ];
   const repo = [];
-  if (cdn.jsdelivr && m.parts && m.parts.length) {
-    repo.push({ id: "jsdelivr-split", label: "jsDelivr 分片", url: cdn.jsdelivr, parts: m.parts, partSizes: m.partSizes || [], kind: "split" });
-  } else if (cdn.jsdelivr && (!size || size <= 20 * 1048576)) {
-    repo.push({ id: "jsdelivr", label: "jsDelivr", url: cdn.jsdelivr + m.file, kind: "fetch" });
-  }
+  cdnList.forEach((base, di) => {
+    const tag = (() => { try { return new URL(base).host.split(".")[0]; } catch (e) { return "cdn" + di; } })();
+    if (m.parts && m.parts.length) {
+      repo.push({ id: "jsdelivr-split:" + tag, label: "jsDelivr " + tag, url: base, parts: m.parts, partSizes: m.partSizes || [], kind: "split" });
+    } else if (!size || size <= 20 * 1048576) {
+      repo.push({ id: "jsdelivr:" + tag, label: "jsDelivr " + tag, url: base + m.file, kind: "fetch" });
+    }
+  });
   const mir = (CFG.mirrors || []).map(u => ({ id: "mirror:" + host(u), label: "镜像 " + host(u), url: u + gh, kind: "fetch" }));
   const list = [];
   if (bridge) list.push(...ag, ...repo, ...mir); else list.push(...repo, ...mir, ...ag);

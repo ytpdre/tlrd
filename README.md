@@ -25,7 +25,7 @@ AIGC:
 | TIA.glb | 人物 | 11990676 | 同上 |
 | LAPIN.glb | 车辆 | 9220532 | 同上 |
 
-资产版本：`ue5ea-models-all7-textured-v6-20261222`（Haruna 绿袜/皮肤、MOMO 腿手皮肤与粉发、YUI 白袜与唇色、MIKAN 金发与脸眼、YAMI 炭黑战斗服、TIA 官方 TEXCOORD_0 与 2048 kao、LAPIN 车辆材质修正）。
+资产版本：`ue5ea-models-all7-textured-v7-20261227`（v7：MIKAN 棕发分层、TIA 黑裤去白丝袜并拆出深黑裤袜层、YUI 黑小腿袜、MOMO 删除重叠肤色层并按肤色拆手臂、YAMI 深灰炭黑分层、HARUNA 与 LAPIN 保持 v6）。
 
 ## 文件结构
 
@@ -48,7 +48,7 @@ AtomGit 定位为**首选加速 CDN**（平台 Pages 已关闭：`aztcd.atomgit.
 
 **装了油猴桥时**
 1. AtomGit Release `tlrd`（`fetchRange` 走 `GM_xmlhttpRequest`，实测 6.8MB/s 起）
-2. AtomGit Release `ue5ea-models-all7-textured-v6-20261222`
+2. AtomGit Release `ue5ea-models-all7-textured-v7-20261227`
 3. 镜像 `github.fxxk.dedyn.io`（实测约 1.19s）
 4. 镜像 `gh.jsdelivr.fyi`（约 2.01s）
 5. 镜像 `gh-proxy.com`（约 3.04s）

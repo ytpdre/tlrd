@@ -1,23 +1,22 @@
 {
  "v": 1,
  "title": "TLRD · UE5EA 七模型",
- "subtitle": "6 人物 + 1 车辆 · 带贴图 GLB",
- "release_tag": "ue5ea-models-all7-textured-v6-20261222",
+ "subtitle": "6 人物 + 1 车辆 · 带贴图 GLB · v7 颜色修正",
+ "release_tag": "ue5ea-models-all7-textured-v7-20261227",
  "page_tag": "tlrd",
  "gh_repo": "ytpdre/tlrd",
  "atomgit_repo": "aztcd/motion",
- "gh_base": "https://github.com/ytpdre/tlrd/releases/download/",
+ "gh_base": "https://github.com/ytpdre/usmap-dump/releases/download/",
  "atomgit_base": "https://atomgit.com/aztcd/motion/releases/download/",
  "mirrors": [
   "https://github.fxxk.dedyn.io/",
-  "https://gh.jsdelivr.fyi/",
-  "https://gh-proxy.com/"
+  "https://gh.jsdelivr.fyi/"
  ],
  "models": [
   {
    "name": "HARUNA",
    "kind": "人物",
-   "note": "腿脚绿袜与皮肤修正",
+   "note": "腿脚绿袜与皮肤修正（v7 保持）",
    "file": "HARUNA.glb",
    "size": 9705452,
    "sha256": "aedb4b7eee21bf633a792636154a280eedc56b46184dc0161a62e01d25dbcb10",
@@ -27,30 +26,30 @@
   {
    "name": "MOMO",
    "kind": "人物",
-   "note": "腿部与手部皮肤，发丝统一粉色",
+   "note": "删除重叠肤色层，手臂按肤色拆分（v7）",
    "file": "MOMO.glb",
-   "size": 10571740,
-   "sha256": "e1189bdf06906d4d8b7cdbd6d05db6df2b48af539ecbbfc198f3557cdb405b32",
+   "size": 11158764,
+   "sha256": "8d6aec86f453c963fbad85870d8a85ec2caf1b0db57276418f830c9b0292f5ae",
    "preview": "previews/MOMO_front.png",
    "previewBack": "previews/MOMO_back.png"
   },
   {
    "name": "YUI",
    "kind": "人物",
-   "note": "小腿白袜延长，唇色修正",
+   "note": "小腿袜改黑（v7）",
    "file": "YUI.glb",
    "size": 8581936,
-   "sha256": "3b665a7611861577b13fa381866a7de833bfa8bfd94d89240a2ba390e4c56e46",
+   "sha256": "e797de220b3a2d2da117f0bc67d7ed0bc1a7c68a2ca9f7f8b7954badb697a550",
    "preview": "previews/YUI_front.png",
    "previewBack": "previews/YUI_back.png"
   },
   {
    "name": "MIKAN",
    "kind": "人物",
-   "note": "后发与刘海金色，脸部眼部贴图",
+   "note": "棕色分层头发（v7），>20MB 分片加载",
    "file": "MIKAN.glb",
    "size": 22327788,
-   "sha256": "3880279f66aa87ec3f30f3b51ec9e3da0a8275491531f1f751e6a33cf44835dd",
+   "sha256": "22b5e811a61be59faf12d99163ffabed861f28ed38072f7cec3874a71893b5ac",
    "preview": "previews/MIKAN_front.png",
    "previewBack": "previews/MIKAN_back.png",
    "parts": [
@@ -65,27 +64,27 @@
   {
    "name": "YAMI",
    "kind": "人物",
-   "note": "战斗服统一炭黑，内层浅灰",
+   "note": "深灰/炭黑/腰带/头发分层（v7）",
    "file": "YAMI.glb",
-   "size": 6120816,
-   "sha256": "e08edec522491320af347a5ba20cd74ad5f43861fdafb52cd4f77da3a5757c5e",
+   "size": 6120820,
+   "sha256": "a8122a532ed92f19b90307cc5747aef6f2a04bc5f5bf456fec8dfb94662eaec5",
    "preview": "previews/YAMI_front.png",
    "previewBack": "previews/YAMI_back.png"
   },
   {
    "name": "TIA",
    "kind": "人物",
-   "note": "官方 TEXCOORD_0，2048 kao 原图",
+   "note": "黑裤去白丝袜，腿部深黑裤袜层（v7）",
    "file": "TIA.glb",
-   "size": 11990676,
-   "sha256": "45758f0cf8b6d86cc812541d6eac1f03f48d0620b0c33ccb79b6934ef8e08e34",
+   "size": 12865868,
+   "sha256": "bb1992c5d74694e1a5c25dc2b3f4301e7e8afc66942b7bdf12666c6046963918",
    "preview": "previews/TIA_front.png",
    "previewBack": "previews/TIA_back.png"
   },
   {
    "name": "LAPIN",
    "kind": "车辆",
-   "note": "车漆、玻璃、轮毂等 4 组材质",
+   "note": "车辆，v7 保持原样",
    "file": "LAPIN.glb",
    "size": 9220532,
    "sha256": "46cb3d384f6adac1c20c347036b1b5f9b2908178464ee2ade26c9baf9e3ea575",
@@ -102,6 +101,10 @@
   "github:direct"
  ],
  "cdn": {
-  "jsdelivr": "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/"
+  "jsdelivr": [
+   "https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
+   "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
+   "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@main/glb/"
+  ]
  }
 }

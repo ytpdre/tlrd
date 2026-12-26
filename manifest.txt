@@ -1,19 +1,22 @@
-ue5ea-models-all7-textured-v6-20261222
-generated 2026-12-22
+ue5ea-models-all7-textured-v7-20261227
+generated 2026-12-27
 
-changes vs v5:
- Haruna: legs/shoes green socks (flat), body/feet skin
- MOMO: legs & hands skin, hair strands unified pink
- YUI: calf white socks extended, mouth dark red, body skin
- MIKAN: back/fringe hair gold, face/eyes textures
- YAMI: battle suit unified dark charcoal, under layer light grey, skin fixed
- TIA: official TEXCOORD_0, raw 2048 kao, sheer stocking body texture
+changes vs v6 (per user visual review):
+ MIKAN: hair + hair_acc brown (0.45,0.30,0.19), hair_back dark brown (0.38,0.25,0.16) - was gold
+ TIA:   skirt-pants -> black (0.10,0.10,0.12), waist panels deep charcoal; white sheer stocking body texture removed, exposed legs now TIA-leg-tights deep charcoal (geometry split at y<0.75)
+ YUI:   calf socks -> black (0.09,0.09,0.11) - was white
+ MOMO:  overlapping Slot12_coat_skinhand layer dropped; outer arm band of Slot12_coat split by x and set to skin tone matching legs (1.0,0.87,0.78)
+ YAMI:  not a flat black body: suit (0.10,0.10,0.13), suit2 (0.17,0.17,0.20), coat (0.075,0.075,0.095), skirt (0.13,0.13,0.155), belt (0.28,0.28,0.31); body/face/eyes untouched
+ HARUNA/LAPIN: unchanged from v6
 
-HARUNA.glb                  9705452
-LAPIN.glb                   9220532
-MIKAN.glb                  22327788
-MOMO.glb                   10571740
-TIA.glb                    11990676
-YAMI.glb                    6120816
-YUI.glb                     8581936
-viewer.html                    6188
+NOTE: material slot order is still a geometry/UV inferred mapping, NOT the original UE import order.
+NOTE: preview PNG are software-rasterized front/back/side; *_v6 is the previous baseline, *_v7 is this release.
+HARUNA.glb    9705452
+LAPIN.glb     9220532
+MIKAN.glb    22327788
+MOMO.glb     11158764
+TIA.glb      12865868
+YAMI.glb      6120820
+YUI.glb       8581936
+viewer.html       6188
+（内容由AI生成，仅供参考）
