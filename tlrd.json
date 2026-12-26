@@ -94,7 +94,6 @@
   "github:direct"
  ],
  "cdn": {
-  "jsdelivr": "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/",
-  "raw": "https://raw.githubusercontent.com/ytpdre/tlrd/main/glb/"
+  "jsdelivr": "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@main/glb/"
  }
 }
