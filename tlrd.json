@@ -1,8 +1,8 @@
 {
  "v": 1,
  "title": "TLRD · UE5EA 七模型",
- "subtitle": "6 人物 + 1 车辆 · 带贴图 GLB · v7 颜色修正",
- "release_tag": "ue5ea-models-all7-textured-v7-20261227",
+ "subtitle": "6 人物 + 1 车辆 · 带贴图 GLB · v8 LAPIN 贴图重建",
+ "release_tag": "ue5ea-models-all7-textured-v8-20261227",
  "page_tag": "tlrd",
  "gh_repo": "ytpdre/tlrd",
  "atomgit_repo": "aztcd/motion",
@@ -84,12 +84,12 @@
   {
    "name": "LAPIN",
    "kind": "车辆",
-   "note": "车辆，v7 保持原样",
+   "note": "车辆贴图重建（车窗/徽标/轮胎/轮毂/刹车 512）",
    "file": "LAPIN.glb",
-   "size": 9220532,
-   "sha256": "46cb3d384f6adac1c20c347036b1b5f9b2908178464ee2ade26c9baf9e3ea575",
+   "size": 8850176,
+   "sha256": "3af304f37fe58a96b7a70768524ac48bd25c8347771c32982cca7e85f78e3930",
    "preview": "previews/LAPIN_front.png",
-   "previewBack": "previews/LAPIN_front.png"
+   "previewBack": "previews/LAPIN_back.png"
   }
  ],
  "source_order": [
@@ -102,9 +102,9 @@
  ],
  "cdn": {
   "jsdelivr": [
-   "https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@d42d3a0d/glb/",
-   "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@d42d3a0d/glb/",
-   "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@d42d3a0d/glb/"
+   "https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@48927cc0/glb/",
+   "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@48927cc0/glb/",
+   "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@48927cc0/glb/"
   ]
  }
 }
