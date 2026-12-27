@@ -1,8 +1,8 @@
 {
  "v": 1,
  "title": "TLRD · UE5EA 七模型",
- "subtitle": "6 人物 + 1 车辆 · 带贴图 GLB · LAPIN 贴图重建（CI 构建）",
- "release_tag": "ue5ea-models-all7-textured-v10-20261227",
+ "subtitle": "6 人物 + 1 车辆 · 带贴图 GLB · 语义重绑 + LAPIN 重建（CI 构建）",
+ "release_tag": "ue5ea-models-all7-textured-v11-20261227",
  "page_tag": "tlrd",
  "gh_repo": "ytpdre/tlrd",
  "atomgit_repo": "aztcd/motion",
@@ -48,8 +48,8 @@
    "kind": "人物",
    "note": "棕色分层头发（v7），>20MB 分片加载",
    "file": "MIKAN.glb",
-   "size": 22327788,
-   "sha256": "22b5e811a61be59faf12d99163ffabed861f28ed38072f7cec3874a71893b5ac",
+   "size": 22327784,
+   "sha256": "6d17a095dffea14d28cea146c47ab47f4d984531ed365f427f7eaf11cd2686d6",
    "preview": "previews/MIKAN_front.png",
    "previewBack": "previews/MIKAN_back.png",
    "parts": [

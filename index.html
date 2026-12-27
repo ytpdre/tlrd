@@ -111,7 +111,7 @@ const $ = s => document.querySelector(s);
 const bridge = window.__tlrdBridge || null;
 
 const FALLBACK = {
-  v: 1, release_tag: "ue5ea-models-all7-textured-v10-20261227", page_tag: "tlrd",
+  v: 1, release_tag: "ue5ea-models-all7-textured-v11-20261227", page_tag: "tlrd",
   gh_base: "https://github.com/ytpdre/usmap-dump/releases/download/",
   atomgit_base: "https://atomgit.com/aztcd/motion/releases/download/",
   mirrors: ["https://github.fxxk.dedyn.io/", "https://gh.jsdelivr.fyi/", "https://gh-proxy.com/"],
@@ -138,9 +138,9 @@ function srcListOf(m) {
   const jd = cdn.jsdelivr;
   const cdnList = Array.isArray(jd) ? jd.filter(Boolean)
     : (typeof jd === "string" && jd ? [jd]
-    : ["https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@9c52b0f0/glb/",
-       "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@9c52b0f0/glb/",
-       "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@9c52b0f0/glb/"]);
+    : ["https://testingcf.jsdelivr.net/gh/ytpdre/tlrd@ad2e7d90/glb/",
+       "https://cdn.jsdelivr.net/gh/ytpdre/tlrd@ad2e7d90/glb/",
+       "https://gcore.jsdelivr.net/gh/ytpdre/tlrd@ad2e7d90/glb/"]);
   const size = m.size || 0;
   const ag = [
     { id: "atomgit", label: "AtomGit tlrd", url: agPage, kind: bridge ? "bridge" : "fetch" },
