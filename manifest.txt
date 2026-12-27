@@ -1,5 +1,5 @@
-目录：ue5ea-models-all7-textured-v8-20261227（generated 2026-12-27）
-vs v7 变化：仅 LAPIN 车辆贴图重建（车窗/徽标/轮胎/轮毂/刹车 9 个贴图槽由 256 提升至 512 并重绘语义），几何与图元完全一致；其余 6 模型与 v7 字节一致。
+目录：ue5ea-models-all7-textured-v10-20261227（generated 2026-12-27）
+vs 基线 ue5ea-models-all7-textured-v7-20261227：仅 LAPIN 车辆贴图重建（车窗/徽标/轮胎/轮毂/刹车 9 个贴图槽 256→512 并重绘语义），几何与图元完全一致；其余 6 模型与基线字节一致。
 
 GLB文件（由AI生成，仅供参考）：
 - HARUNA.glb: 9705452
@@ -13,5 +13,5 @@ GLB文件（由AI生成，仅供参考）：
 - slot-mapping.csv: 14741
 
 NOTE: material slot order is still a geometry/UV inferred mapping, NOT the original UE import order.
-NOTE: LAPIN 贴图为按材质语义重绘的 512 贴图，非原始 UE 源贴图；几何哈希与 v7 一致。
-NOTE: preview PNG are software-rasterized front/back/side; LAPIN_front/back 为 v8 新渲染。
+NOTE: LAPIN 贴图为按材质语义重绘的 512 贴图，非原始 UE 源贴图；几何哈希与基线一致。
+NOTE: preview PNG are software-rasterized front/back/side; LAPIN_front/back 为本次新渲染。
