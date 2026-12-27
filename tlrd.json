@@ -1,8 +1,8 @@
 {
  "v": 1,
  "title": "TLRD · UE5EA 七模型",
- "subtitle": "6 人物 + 1 车辆 · 带贴图 GLB · v8 LAPIN 贴图重建",
- "release_tag": "ue5ea-models-all7-textured-v8-20261227",
+ "subtitle": "6 人物 + 1 车辆 · 带贴图 GLB · LAPIN 贴图重建（CI 构建）",
+ "release_tag": "ue5ea-models-all7-textured-v10-20261227",
  "page_tag": "tlrd",
  "gh_repo": "ytpdre/tlrd",
  "atomgit_repo": "aztcd/motion",
