@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UE5EA 七模型 GLB 预览（6 人物 + 1 车辆）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC",sans-serif;background:#15171c;color:#e6e8ec;display:flex;height:100vh;overflow:hidden}
+#side{width:250px;flex:0 0 250px;padding:14px;border-right:1px solid #262a33;overflow-y:auto;background:#1a1d23}
+h1{font-size:14px;margin:0 0 10px;color:#fff;font-weight:600}
+.sub{font-size:11px;color:#8b93a3;line-height:1.6;margin-bottom:12px}
+select{width:100%;padding:7px;background:#252a33;color:#e6e8ec;border:1px solid #333a46;border-radius:5px;font-size:13px;margin-bottom:10px}
+.slot{display:flex;align-items:center;gap:6px;font-size:11px;padding:3px 4px;border-radius:4px;color:#b9c0cd}
+.slot:hover{background:#22262e}
+.slot input{accent-color:#4a8cff}
+.slot .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .t{color:#5f6a7d;font-size:10px}
+#btns{display:flex;gap:6px;margin:10px 0}
+button{flex:1;padding:6px;background:#252a33;color:#dfe3ea;border:1px solid #333a46;border-radius:5px;font-size:11px;cursor:pointer}
+button:hover{background:#2e3540}
+#view{flex:1;position:relative}
+#hud{position:absolute;left:12px;bottom:12px;font-size:11px;color:#8b93a3;background:rgba(20,22,27,.75);padding:8px 10px;border-radius:6px;line-height:1.7}
+#stat{position:absolute;right:12px;top:12px;font-size:11px;color:#8b93a3;background:rgba(20,22,27,.75);padding:8px 10px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="side">
+  <h1>UE5EA 七模型</h1>
+  <div class="sub">6 人物 + 1 车辆 · MMD 式分件 StaticMesh<br>单位米 · Y 轴向上 · 底面贴 y=0</div>
+  <select id="sel">
+    <option value="HARUNA.glb">HARUNA（v8 带贴图）</option>
+    <option value="MOMO.glb">MOMO（v8 手臂肤色修正）</option>
+    <option value="YUI.glb">YUI（v8 黑小腿袜）</option>
+    <option value="MIKAN.glb">MIKAN（v8 棕发）</option>
+    <option value="YAMI.glb">YAMI（v8 深黑分层）</option>
+    <option value="TIA.glb">TIA（v8 黑裤黑裤袜）</option>
+    <option value="LAPIN.glb">LAPIN（v8 带贴图）</option>
+  </select>
+  <div id="btns">
+    <button id="all">全显</button>
+    <button id="none">全隐</button>
+    <button id="spin">旋转</button>
+  </div>
+  <div id="slots"></div>
+</div>
+<div id="view">
+  <div id="stat">—</div>
+  <div id="hud">拖动旋转 · 滚轮缩放 · 右键平移</div>
+</div>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(devicePixelRatio);
+renderer.setSize(view.clientWidth,view.clientHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+view.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x15171c);
+const camera=new THREE.PerspectiveCamera(38,view.clientWidth/view.clientHeight,0.01,200);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x2a2f38,2.2));
+const d1=new THREE.DirectionalLight(0xffffff,2.0); d1.position.set(2,4,3); scene.add(d1);
+const d2=new THREE.DirectionalLight(0xaabbff,0.9); d2.position.set(-3,2,-2); scene.add(d2);
+const grid=new THREE.GridHelper(8,16,0x333a46,0x23272f); scene.add(grid);
+
+const loader=new GLTFLoader();
+let root=null, spinning=false, meshes=[];
+const slots=document.getElementById('slots');
+const stat=document.getElementById('stat');
+
+function fit(obj){
+  const box=new THREE.Box3().setFromObject(obj);
+  const size=box.getSize(new THREE.Vector3());
+  const c=box.getCenter(new THREE.Vector3());
+  const r=Math.max(size.x,size.y,size.z);
+  controls.target.copy(c);
+  camera.position.set(c.x+r*1.5,c.y+r*0.55,c.z+r*1.9);
+  camera.near=r/500; camera.far=r*50; camera.updateProjectionMatrix();
+  grid.position.y=box.min.y;
+  return {size,c,r};
+}
+
+function load(name){
+  if(root){scene.remove(root);}
+  slots.innerHTML=''; meshes=[];
+  stat.textContent='加载中… '+name;
+  loader.load(name,g=>{
+    root=g.scene;
+    root.traverse(o=>{if(o.isMesh){o.material.side=THREE.DoubleSide; meshes.push(o);}});
+    scene.add(root);
+    const {size,r}=fit(root);
+    stat.textContent=`${name} · ${meshes.length} 部件 · ${size.x.toFixed(2)}×${size.y.toFixed(2)}×${size.z.toFixed(2)} m`;
+    meshes.forEach((o,i)=>{
+      const row=document.createElement('label');
+      row.className='slot';
+      const cb=document.createElement('input');
+      cb.type='checkbox'; cb.checked=true;
+      cb.onchange=()=>{o.visible=cb.checked;};
+      const n=document.createElement('span'); n.className='n';
+      n.textContent=(i)+' · '+(o.material?.name||'material');
+      const t=document.createElement('span'); t.className='t';
+      t.textContent=o.material?.map?'TEX':'—';
+      row.append(cb,n,t); slots.append(row);
+    });
+  }, undefined, e=>{stat.textContent='加载失败: '+name; console.error(e);});
+}
+
+document.getElementById('sel').onchange=e=>load(e.target.value);
+document.getElementById('all').onclick=()=>{meshes.forEach((o,i)=>{o.visible=true; slots.children[i].querySelector('input').checked=true;});};
+document.getElementById('none').onclick=()=>{meshes.forEach((o,i)=>{o.visible=false; slots.children[i].querySelector('input').checked=false;});};
+document.getElementById('spin').onclick=()=>{spinning=!spinning;};
+
+addEventListener('resize',()=>{camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();renderer.setSize(view.clientWidth,view.clientHeight);});
+
+(function loop(){
+  requestAnimationFrame(loop);
+  if(root&&spinning) root.rotation.y+=0.006;
+  controls.update();
+  renderer.render(scene,camera);
+})();
+
+load('TIA.glb');
+</script>
+</body>
+</html>

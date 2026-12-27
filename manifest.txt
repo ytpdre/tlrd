@@ -1,22 +1,17 @@
-ue5ea-models-all7-textured-v7-20261227
-generated 2026-12-27
+目录：ue5ea-models-all7-textured-v8-20261227（generated 2026-12-27）
+vs v7 变化：仅 LAPIN 车辆贴图重建（车窗/徽标/轮胎/轮毂/刹车 9 个贴图槽由 256 提升至 512 并重绘语义），几何与图元完全一致；其余 6 模型与 v7 字节一致。
 
-changes vs v6 (per user visual review):
- MIKAN: hair + hair_acc brown (0.45,0.30,0.19), hair_back dark brown (0.38,0.25,0.16) - was gold
- TIA:   skirt-pants -> black (0.10,0.10,0.12), waist panels deep charcoal; white sheer stocking body texture removed, exposed legs now TIA-leg-tights deep charcoal (geometry split at y<0.75)
- YUI:   calf socks -> black (0.09,0.09,0.11) - was white
- MOMO:  overlapping Slot12_coat_skinhand layer dropped; outer arm band of Slot12_coat split by x and set to skin tone matching legs (1.0,0.87,0.78)
- YAMI:  not a flat black body: suit (0.10,0.10,0.13), suit2 (0.17,0.17,0.20), coat (0.075,0.075,0.095), skirt (0.13,0.13,0.155), belt (0.28,0.28,0.31); body/face/eyes untouched
- HARUNA/LAPIN: unchanged from v6
+GLB文件（由AI生成，仅供参考）：
+- HARUNA.glb: 9705452
+- MOMO.glb: 11158764
+- YUI.glb: 8581936
+- MIKAN.glb: 22327788
+- YAMI.glb: 6120820
+- TIA.glb: 12865868
+- LAPIN.glb: 8850176
+- viewer.html: 6199
+- slot-mapping.csv: 14741
 
 NOTE: material slot order is still a geometry/UV inferred mapping, NOT the original UE import order.
-NOTE: preview PNG are software-rasterized front/back/side; *_v6 is the previous baseline, *_v7 is this release.
-HARUNA.glb    9705452
-LAPIN.glb     9220532
-MIKAN.glb    22327788
-MOMO.glb     11158764
-TIA.glb      12865868
-YAMI.glb      6120820
-YUI.glb       8581936
-viewer.html       6188
-（内容由AI生成，仅供参考）
+NOTE: LAPIN 贴图为按材质语义重绘的 512 贴图，非原始 UE 源贴图；几何哈希与 v7 一致。
+NOTE: preview PNG are software-rasterized front/back/side; LAPIN_front/back 为 v8 新渲染。
